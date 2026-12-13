@@ -5,10 +5,14 @@ public class Employee {
     private String surname;
     private String employeeID;
     private double salary;
-    private String company;
+    private Company company;
     private String position;
-    public Employee(String name,String surname,String employeeID,
-                    double salary,String company,String position){
+    public Employee() {
+
+    }
+
+    public Employee(String name, String surname, String employeeID,
+                    double salary, Company company, String position) {
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
@@ -16,18 +20,22 @@ public class Employee {
         this.company = company;
         this.position = position;
     }
-    public String getName(){
+    public String getName() {
         return name;
     }
-    public void setName(String name){
+
+    public void setName(String name) {
         this.name = name;
     }
-    public String getSurname(){
+
+    public String getSurname() {
         return surname;
     }
-    public void setSurname(String surname){
+
+    public void setSurname(String surname) {
         this.surname = surname;
     }
+
     public String getEmployeeID() {
         return employeeID;
     }
@@ -44,11 +52,11 @@ public class Employee {
         this.salary = salary;
     }
 
-    public String getCompany() {
+    public Company getCompany() {
         return company;
     }
 
-    public void setCompany(String company) {
+    public void setCompany(Company company) {
         this.company = company;
     }
 
@@ -60,20 +68,19 @@ public class Employee {
         this.position = position;
     }
     @Override
-    public String toString(){
-        return "Name: " + name +
-                "\nSurname: " + surname +
-                "\nEmployee ID: " + employeeID +
-                "\nSalary: " + salary +
-                "\nCompany: " + company +
-                "\nPosition: " + position;
+    public String toString() {
+        return "Employee{" +
+                "name='" + name + '\'' +
+                ", surname='" + surname + '\'' +
+                ", employeeID='" + employeeID + '\'' +
+                ", salary=" + salary +
+                ", company=" + company +
+                ", position='" + position + '\'' +
+                '}';
     }
     @Override
     public boolean equals(Object o) {
-
-        if (this == o) {
-            return true;
-        }
+        if (this == o) return true;
 
         if (o == null || getClass() != o.getClass()) {
             return false;
@@ -83,7 +90,6 @@ public class Employee {
 
         return employeeID.equals(employee.employeeID);
     }
-    @Override
     public int hashCode() {
         return employeeID.hashCode();
     }

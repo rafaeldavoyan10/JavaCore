@@ -4,50 +4,53 @@ public class EmployeeStorage {
     private Employee[] employees = new Employee[10];
     private int size = 0;
     public void add(Employee employee) {
-        employees[size] = employee;
-        size++;
-        if (size == employees.length){
-            extend();
-        }
-    }
-    private void extend(){
-        Employee[] newArray = new Employee[employees.length + 10];
-        for (int i = 0; i < employees.length; i++) {
-            newArray[i] = employees[i];
-        }
-        employees = newArray;
-    }
-    public void printAll() {
-        if (size == 0) {
-            System.out.println("No employees found.");
+        if (getById(employee.getEmployeeID()) != null) {
+            System.out.println("Employee already exists!");
             return;
         }
 
+        if (size == employees.length) {
+            extend();
+        }
+
+        employees[size++] = employee;
+    }
+    private void extend() {
+        Employee[] newEmployees = new Employee[employees.length + 10];
+
+        for (int i = 0; i < employees.length; i++) {
+            newEmployees[i] = employees[i];
+        }
+
+        employees = newEmployees;
+    }
+    public void printAll() {
         for (int i = 0; i < size; i++) {
             System.out.println(employees[i]);
         }
     }
-    public Employee searchById(String employeeID) {
+    public Employee getById(String id) {
         for (int i = 0; i < size; i++) {
-            if (employees[i].getEmployeeID().equals(employeeID)) {
+            if (employees[i].getEmployeeID().equals(id)) {
                 return employees[i];
             }
         }
 
         return null;
     }
-    public void searchByCompany(String company) {
-        boolean found = false;
-
+    public void printByCompanyName(String name) {
         for (int i = 0; i < size; i++) {
-            if (employees[i].getCompany().equals(company)) {
+            if (employees[i].getCompany().getName().equals(name)) {
                 System.out.println(employees[i]);
-                found = true;
             }
         }
-
-        if (!found) {
-            System.out.println("No employees found for company " + company);
+    }
+    public void printByCompanyId(String id) {
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getCompany().getCompanyId().equals(id)) {
+                System.out.println(employees[i]);
+            }
         }
     }
+
 }
